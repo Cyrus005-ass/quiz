@@ -48,7 +48,7 @@ abifa-quiz-next/
 │
 ├── lib/                      Logique serveur (jamais envoyée au navigateur)
 │   ├── game.ts               CŒUR DU JEU : inscription, réponses, calcul des points, passage de question, réinitialisation, stickers
-│   ├── questions.ts          Les 50 questions (la bonne réponse est toujours la 1re de la liste ; le mélange est automatique)
+│   ├── questions.ts          Les 15 questions (la bonne réponse est toujours la 1re de la liste ; le mélange est automatique)
 │   ├── db.ts                 Accès aux données : Upstash Redis en ligne, mémoire locale pour les tests
 │   ├── auth.ts               Sécurité de l'animateur : vérifie HOST_KEY, crée et contrôle le cookie signé (12 h)
 │   └── http.ts               Aides pour les routes : réponses JSON, lecture sécurisée du corps de requête, gestion d'erreurs
@@ -72,9 +72,9 @@ abifa-quiz-next/
 |---|---|
 | `join` | Valide le pseudo (2–16 caractères, unique), crée le joueur et son jeton secret |
 | `submitAnswer` | Accepte UNE réponse par joueur et par question, uniquement pendant la fenêtre de temps |
-| `hostAction('start')` | Mélange l'ordre des 50 questions **et** des 4 propositions, tire la valeur de chaque question (100/200/300/400/500), lance la question 1 |
+| `hostAction('start')` | Mélange l'ordre des 15 questions **et** des 4 propositions, tire la valeur de chaque question (100/200/300/400/500), lance la question 1 |
 | `reveal` (interne) | Calcule les points : valeur de la question + bonus de rapidité (jusqu'à +50 %) si bonne réponse, 0 sinon ; construit le classement |
-| `hostAction('next')` | Passe à la question suivante, ou au classement final après la 50e |
+| `hostAction('next')` | Passe à la question suivante, ou au classement final après la 15e |
 | `hostAction('kick' / 'reset')` | Exclut un joueur / efface toute la partie |
 | `tick` | Filet de sécurité qui clôt une question expirée si l'animateur ne l'a pas fait |
 | `addReaction` / `getReactions` | Enregistre et relit les stickers |
@@ -96,7 +96,7 @@ Les transitions sont **protégées par un verrou** et **idempotentes** (les rela
 2. **Lancer** : bouton animateur → `action start` → question 1 (décompte « Prépare-toi » de 3 s, puis 20 s).
 3. **Question** : les téléphones affichent les 4 propositions ; chaque réponse part vers `/api/answer`.
 4. **Fin de question** : l'écran animateur déclenche `reveal` quand le temps est écoulé ou que tout le monde a répondu → points calculés, bonne réponse et explication affichées.
-5. **Suivante** : bouton animateur → `next`… jusqu'à la 50e question, puis **podium final**.
+5. **Suivante** : bouton animateur → `next`… jusqu'à la 15e question, puis **podium final**.
 6. **Pendant tout le jeu** : les stickers partent vers `/api/react` et reviennent via `/api/reactions` pour s'animer sur tous les écrans.
 
 ## Où modifier quoi

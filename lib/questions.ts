@@ -1,60 +1,154 @@
-// 50 questions : innovation, IA, entrepreneuriat — forte part Afrique / Bénin.
-// Format : q = question, a = [BONNE réponse, faux 1, faux 2, faux 3] (la bonne est TOUJOURS la première), e = explication.
-// L’ordre des questions et des propositions est mélangé automatiquement à chaque partie.
+// 15 questions sur les événements numériques organisés au Bénin en octobre et novembre 2026.
+// La bonne réponse est toujours la première de la liste ; l’ordre est mélangé à chaque partie.
 export const QUESTIONS: { q: string; a: string[]; e: string }[] = [
-  // ---------- Intelligence artificielle & numérique (16) ----------
-  { q: 'Quel outil, lancé par OpenAI fin 2022, a popularisé l’IA générative auprès du grand public ?', a: ['ChatGPT', 'Alexa', 'Cortana', 'Google Maps'], e: 'ChatGPT a été lancé en novembre 2022 et a atteint des millions d’utilisateurs en quelques semaines.' },
-  { q: 'Que signifie « GPT » dans ChatGPT ?', a: ['Generative Pre-trained Transformer', 'General Purpose Terminal', 'Global Processing Tool', 'Guided Programming Technology'], e: 'GPT = Generative Pre-trained Transformer : un modèle qui génère du texte après un entraînement massif.' },
-  { q: 'Quelle entreprise a créé l’assistant d’IA Claude ?', a: ['Anthropic', 'DeepMind', 'Mistral AI', 'Nvidia'], e: 'Claude est développé par Anthropic, entreprise américaine fondée en 2021.' },
-  { q: 'En 2024, quel pionnier de l’intelligence artificielle a reçu le prix Nobel de physique ?', a: ['Geoffrey Hinton', 'Sam Altman', 'Elon Musk', 'Jeff Bezos'], e: 'Geoffrey Hinton, « parrain du deep learning », a partagé le Nobel de physique 2024 avec John Hopfield.' },
-  { q: 'Que désigne le « machine learning » ?', a: ['Des systèmes qui apprennent à partir de données', 'Des machines réparées automatiquement', 'Un langage de programmation', 'Un type de processeur'], e: 'Le machine learning (apprentissage automatique) permet à un programme de s’améliorer grâce aux données.' },
-  { q: 'Dans l’IA générative, qu’est-ce qu’un « prompt » ?', a: ['L’instruction donnée à l’IA', 'Un virus informatique', 'Le mot de passe du compte', 'La batterie du serveur'], e: 'Un prompt est la consigne écrite que l’on donne à l’IA : plus il est précis, meilleure est la réponse.' },
-  { q: 'À quoi sert principalement Midjourney ?', a: ['Générer des images à partir d’un texte', 'Monter des podcasts', 'Gérer des paiements mobiles', 'Héberger des sites web'], e: 'Midjourney crée des images à partir d’une description écrite.' },
-  { q: 'Le « Deep Learning Indaba » est un grand rassemblement consacré à quoi sur le continent africain ?', a: ['L’intelligence artificielle et le machine learning', 'Le cinéma africain', 'L’agriculture biologique', 'Le football féminin'], e: 'Le Deep Learning Indaba réunit chaque année les chercheurs et étudiants africains en IA.' },
-  { q: 'Masakhane est une communauté qui travaille sur quoi ?', a: ['Les langues africaines et l’IA', 'La construction de routes', 'Les énergies fossiles', 'Les jeux vidéo de combat'], e: 'Masakhane développe des outils de traitement automatique des langues africaines, par et pour les Africains.' },
-  { q: 'Qu’est-ce qu’un « deepfake » ?', a: ['Un contenu audio ou vidéo truqué grâce à l’IA', 'Une batterie très longue durée', 'Un câble sous-marin', 'Un logiciel de comptabilité'], e: 'Les deepfakes imitent le visage ou la voix d’une personne : il faut toujours vérifier la source.' },
-  { q: 'Quel programme d’IA a battu le champion Lee Sedol au jeu de Go en 2016 ?', a: ['AlphaGo', 'Deep Blue', 'Watson', 'Siri'], e: 'AlphaGo, de DeepMind, a battu Lee Sedol 4 à 1. Deep Blue, lui, avait battu Kasparov aux échecs en 1997.' },
-  { q: 'AlphaFold, de DeepMind, est célèbre pour prédire quoi ?', a: ['La structure 3D des protéines', 'Les résultats des élections', 'La météo à 30 jours', 'Le cours des monnaies'], e: 'AlphaFold a révolutionné la biologie en prédisant la forme des protéines, un travail récompensé par le Nobel de chimie 2024.' },
-  { q: 'Que signifie « no-code » ?', a: ['Créer des applications sans écrire de code', 'Ne jamais utiliser internet', 'Un code secret de sécurité', 'Une application sans utilisateurs'], e: 'Des outils comme Bubble, Glide ou Webflow permettent de créer des applications en glissant-déposant.' },
-  { q: 'Qu’est-ce que le « phishing » (hameçonnage) ?', a: ['Tromper quelqu’un pour voler ses identifiants', 'Pêcher des données dans le cloud légalement', 'Une mise à jour automatique', 'Un jeu en ligne'], e: 'Ne cliquez jamais sur un lien suspect reçu par message et ne donnez jamais votre mot de passe ou code OTP.' },
-  { q: 'Que signifie l’authentification à deux facteurs (2FA) ?', a: ['Prouver son identité de deux façons différentes', 'Avoir deux comptes identiques', 'Changer de mot de passe deux fois par jour', 'Utiliser deux téléphones'], e: 'Mot de passe + code reçu par SMS ou application : même si le mot de passe est volé, le compte reste protégé.' },
-  { q: 'Quand une IA invente une information fausse avec assurance, on parle d’…', a: ['hallucination', 'inclusion', 'actualisation', 'optimisation'], e: 'Les IA peuvent « halluciner » : vérifiez toujours les faits importants avec des sources fiables.' },
-
-  // ---------- Entrepreneuriat & innovation (14) ----------
-  { q: 'Qu’est-ce qu’une startup ?', a: ['Une jeune entreprise innovante à fort potentiel de croissance', 'Une entreprise publique ancienne', 'Un magasin de quartier', 'Une association de quartier'], e: 'Une startup cherche un modèle économique qui peut grandir très vite grâce à l’innovation.' },
-  { q: 'Qu’est-ce qu’un « pitch » ?', a: ['Une présentation courte pour convaincre', 'Un contrat de travail', 'Un logiciel de comptabilité', 'Un terrain de sport'], e: 'Au Hackathon ABIFA, le pitch final dure 5 minutes de démo, 3 minutes de business et 2 minutes de questions.' },
-  { q: 'Que signifie « MVP » dans le monde des startups ?', a: ['Minimum Viable Product', 'Most Valuable Player', 'Maximum Value Price', 'Mobile Video Platform'], e: 'Un MVP est la version la plus simple d’un produit, pour tester vite une idée auprès de vrais utilisateurs.' },
-  { q: 'Que décrit un « business model » ?', a: ['Comment l’entreprise crée de la valeur et gagne de l’argent', 'La décoration des bureaux', 'Le logo de l’entreprise', 'La liste des employés'], e: 'Le modèle économique répond à : qui sont mes clients, que leur vends-je, et comment je gagne ma vie ?' },
-  { q: 'Le « crowdfunding » est…', a: ['un financement participatif par de nombreuses personnes', 'un prêt exclusif de l’État', 'une méthode de vente porte-à-porte', 'un impôt sur les sociétés'], e: 'Beaucoup de petites contributions financent un projet via une plateforme en ligne.' },
-  { q: 'À quoi sert un incubateur d’entreprises ?', a: ['Accompagner des projets au démarrage', 'Fabriquer des ordinateurs', 'Vérifier les impôts', 'Vendre des téléphones'], e: 'Un incubateur offre mentorat, formations et réseau aux jeunes projets : c’est l’un des prix du Hackathon ABIFA.' },
-  { q: 'Qu’appelle-t-on une « licorne » dans le monde des startups ?', a: ['Une startup valorisée à plus d’un milliard de dollars', 'Une startup sans salarié', 'Une startup créée avant 1990', 'Une startup qui vend des jouets'], e: 'Flutterwave, Interswitch ou Jumia ont fait partie des rares licornes ou quasi-licornes africaines.' },
-  { q: 'Le seuil de rentabilité (point mort) est le moment où…', a: ['les revenus égalent les coûts', 'l’entreprise ferme', 'le premier client arrive', 'les salaires doublent'], e: 'Au-delà du point mort, l’entreprise commence à réaliser un bénéfice.' },
-  { q: 'Que veut dire « pivoter » pour une startup ?', a: ['Changer de stratégie selon les retours du marché', 'Déménager ses bureaux', 'Licencier toute l’équipe', 'Copier un concurrent'], e: 'Pivoter, c’est corriger le tir sans abandonner la vision, après avoir écouté les clients.' },
-  { q: 'Qu’est-ce qu’un hackathon ?', a: ['Un marathon d’innovation où des équipes créent un projet en temps limité', 'Un concours de piratage illégal', 'Un salon de mode', 'Un tournoi de jeux vidéo'], e: 'Les équipes observent, imaginent, prototypent et pitchent, souvent avec des mentors.' },
-  { q: 'Combien de temps dure l’innovation intensive du Hackathon ABIFA 2026 ?', a: ['48 heures', '6 heures', '7 jours', '1 mois'], e: '48 heures pour transformer un besoin réel en solution utile à la jeunesse, à Agori.' },
-  { q: 'Que désigne le mot « EdTech » ?', a: ['Les technologies au service de l’éducation', 'Les technologies de l’énergie', 'Les entreprises de transport', 'Les écoles de mécanique'], e: 'EdTech = Education + Technology : plateformes d’apprentissage, cours en ligne, outils pour enseignants.' },
-  { q: 'Qu’est-ce que la « gig economy » ?', a: ['Le travail à la mission via des plateformes numériques', 'L’économie des concerts', 'Le commerce de gros', 'L’économie de la pêche'], e: 'Missions ponctuelles trouvées en ligne : freelancing, livraison, services à la demande.' },
-  { q: 'Que vise l’inclusion financière ?', a: ['Donner accès aux services financiers au plus grand nombre', 'Interdire les banques', 'Supprimer l’argent liquide immédiatement', 'Réserver le crédit aux grandes entreprises'], e: 'Mobile Money, micro-crédit et fintechs permettent d’inclure ceux que les banques classiques n’atteignent pas.' },
-
-  // ---------- Afrique & Bénin (20) ----------
-  { q: 'Dans quel pays le service de paiement mobile M-Pesa a-t-il été lancé en 2007 ?', a: ['Kenya', 'Nigeria', 'Ghana', 'Afrique du Sud'], e: 'M-Pesa, créé par Safaricom au Kenya, a transformé les paiements en Afrique de l’Est.' },
-  { q: 'De quel pays est originaire Aliko Dangote, fondateur du groupe Dangote ?', a: ['Nigeria', 'Kenya', 'Éthiopie', 'Sénégal'], e: 'Le groupe Dangote est l’un des plus grands conglomérats industriels d’Afrique.' },
-  { q: 'Flutterwave, une grande startup africaine, travaille dans quel domaine ?', a: ['Les paiements en ligne (fintech)', 'Le transport aérien', 'L’agroalimentaire', 'La production musicale'], e: 'Flutterwave permet aux entreprises d’accepter des paiements partout en Afrique et dans le monde.' },
-  { q: 'Quelle fintech nigériane a été rachetée par Stripe en 2020 ?', a: ['Paystack', 'Jumia', 'Andela', 'Chipper'], e: 'Paystack, fondée à Lagos, a été rachetée par Stripe pour environ 200 millions de dollars.' },
-  { q: 'Quelle ville est surnommée la « Silicon Savannah » ?', a: ['Nairobi', 'Dakar', 'Kinshasa', 'Alger'], e: 'Nairobi, au Kenya, est un hub majeur de startups technologiques d’Afrique de l’Est.' },
-  { q: 'Quel pays africain a lancé dès 2016 la livraison de sang par drones avec Zipline ?', a: ['Rwanda', 'Bénin', 'Namibie', 'Tunisie'], e: 'Le Rwanda a été pionnier : des drones livrent sang et médicaments en quelques minutes.' },
-  { q: 'Que vise la ZLECAf (Zone de libre-échange continentale africaine) ?', a: ['Créer un grand marché unique à l’échelle de l’Afrique', 'Créer une armée africaine commune', 'Supprimer toutes les langues locales', 'Interdire le commerce avec l’Europe'], e: 'La ZLECAf veut faciliter le commerce entre pays africains, avec un marché de plus d’un milliard de personnes.' },
-  { q: 'Quel est environ l’âge médian de la population africaine ?', a: ['19 ans', '28 ans', '35 ans', '42 ans'], e: 'L’Afrique est le continent le plus jeune du monde : un formidable atout pour l’innovation et l’entrepreneuriat.' },
-  { q: 'Wangari Maathai, première Africaine prix Nobel de la paix (2004), a fondé un mouvement de quoi ?', a: ['Plantation d’arbres', 'Courses de vélos', 'Construction de ponts', 'Radio communautaire'], e: 'Son Green Belt Movement a planté des dizaines de millions d’arbres au Kenya : un exemple de « tech verte » avant l’heure.' },
-  { q: 'Que construit le jeune Malawite William Kamkwamba avec des matériaux de récupération ?', a: ['Une éolienne', 'Un avion', 'Une radio satellite', 'Un ordinateur'], e: 'À 14 ans, il construit une éolienne pour alimenter sa famille en électricité : l’innovation locale à l’état pur.' },
-  { q: 'Dans quel pays africain Elon Musk est-il né ?', a: ['Afrique du Sud', 'Égypte', 'Namibie', 'Kenya'], e: 'Elon Musk est né à Pretoria, en Afrique du Sud, en 1971.' },
-  { q: 'Ushahidi, plateforme née au Kenya en 2008, sert à quoi ?', a: ['Cartographier collectivement des témoignages en situation de crise', 'Vendre des billets d’avion', 'Apprendre les langues', 'Suivre le cours du cacao'], e: 'Ushahidi (« témoignage » en swahili) a été créée après les violences post-électorales de 2007-2008.' },
-  { q: 'Quel entrepreneur sud-africain a fondé Canonical, éditeur du système libre Ubuntu ?', a: ['Mark Shuttleworth', 'Patrice Motsepe', 'Mo Ibrahim', 'Aliko Dangote'], e: 'Ubuntu signifie « je suis parce que nous sommes » dans les langues bantoues.' },
-  { q: 'Jumia est…', a: ['Une plateforme de commerce en ligne panafricaine', 'Une compagnie aérienne', 'Un opérateur de téléphonie', 'Une banque centrale'], e: 'Jumia a été en 2019 la première startup technologique africaine cotée à la Bourse de New York.' },
-  { q: 'Abomey-Calavi, où se trouve Agori, est une grande commune voisine de quelle ville ?', a: ['Cotonou', 'Parakou', 'Natitingou', 'Djougou'], e: 'Abomey-Calavi, siège de l’Université d’Abomey-Calavi, est l’une des communes les plus peuplées du Bénin.' },
-  { q: 'Quelle est la monnaie utilisée au Bénin ?', a: ['Le franc CFA (XOF)', 'Le naira', 'Le rand', 'Le shilling kényan'], e: 'Le Bénin utilise le franc CFA de l’Afrique de l’Ouest (XOF), comme le Sénégal ou la Côte d’Ivoire.' },
-  { q: 'Quelle est la capitale officielle du Bénin ?', a: ['Porto-Novo', 'Cotonou', 'Abomey', 'Ouidah'], e: 'Porto-Novo est la capitale ; Cotonou est la capitale économique et le siège de nombreuses institutions.' },
-  { q: 'Où se trouve le siège de l’Union africaine ?', a: ['Addis-Abeba (Éthiopie)', 'Lagos (Nigeria)', 'Nairobi (Kenya)', 'Dakar (Sénégal)'], e: 'L’Union africaine siège à Addis-Abeba, en Éthiopie.' },
-  { q: 'Quel est le pays le plus peuplé d’Afrique ?', a: ['Nigeria', 'Éthiopie', 'Égypte', 'Afrique du Sud'], e: 'Le Nigeria compte plus de 200 millions d’habitants : un énorme marché pour les startups.' },
-  { q: 'Sèmè City, au Bénin, est un projet de…', a: ['Cité de l’innovation et de la connaissance', 'Base militaire', 'Centrale nucléaire', 'Port de pêche'], e: 'Sèmè City vise à devenir un pôle de formation, de recherche et d’entrepreneuriat numérique.' },
+  {
+    q: 'Quelle est la date exacte et le lieu de tenue de la 15e édition de l’Africa Digital Expo (ADEX) en 2026 au Bénin ?',
+    a: [
+      'Du 19 au 21 octobre 2026 au Golden Tulip Le Diplomate à Cotonou',
+      'Du 16 au 17 novembre 2026 au Sofitel Cotonou Marina Hotel',
+      'Du 18 au 20 novembre 2026 au Palais des Congrès de Cotonou',
+      'Du 10 au 12 octobre 2026 à Grand-Popo',
+    ],
+    e: 'L’événement s’est tenu du 19 au 21 octobre 2026 à Cotonou sous l’égide du ministère de la Transformation digitale et de l’Innovation.',
+  },
+  {
+    q: 'Quels sujets centraux ont principalement dominé les discussions de la 15e édition de l’Africa Digital Expo en octobre 2026 ?',
+    a: [
+      'Le déploiement de la 5G, le financement des infrastructures et la transformation numérique',
+      'L’agriculture biologique et le commerce transfrontalier du bétail',
+      'La réforme du système bancaire traditionnel sans composante numérique',
+      'La construction de barrages hydroélectriques régionaux',
+    ],
+    e: 'Décideurs publics, opérateurs télécoms et régulateurs se sont penchés sur les infrastructures et le financement du numérique.',
+  },
+  {
+    q: 'Sur quelle période exacte s’est déroulée la Benin Digital & Innovation Week (BDIW) en novembre 2026 à Cotonou ?',
+    a: [
+      'Du 16 au 20 novembre 2026',
+      'Du 1er au 5 novembre 2026',
+      'Du 19 au 21 octobre 2026',
+      'Du 25 au 30 novembre 2026',
+    ],
+    e: 'Cette semaine a regroupé plusieurs sommets et plateformes technologiques du 16 au 20 novembre 2026.',
+  },
+  {
+    q: 'Quel était le thème officiel de la 6e édition du Cyber Africa Forum (CAF), tenue les 16 et 17 novembre 2026 à Cotonou ?',
+    a: [
+      '« Construire la confiance numérique de demain »',
+      '« L’intelligence artificielle générative sans frontières »',
+      '« Zéro papier : l’administration 100 % automatisée »',
+      '« Souveraineté spatiale et télécommunications en Afrique »',
+    ],
+    e: 'La 6e édition du CAF s’est articulée autour du thème « Construire la confiance numérique de demain ».',
+  },
+  {
+    q: 'Dans quel établissement hôtelier de Cotonou s’est déroulée la 6e édition du Cyber Africa Forum en novembre 2026 ?',
+    a: [
+      'Au Sofitel Cotonou Marina Hotel & Spa',
+      'Au Golden Tulip Le Diplomate',
+      'Au Novotel Orisha Cotonou',
+      'À l’Hôtel Azalaï de Cotonou',
+    ],
+    e: 'Le Cyber Africa Forum 2026 s’est tenu au Sofitel Cotonou Marina Hotel & Spa.',
+  },
+  {
+    q: 'Lors du Cyber Africa Forum 2026, quel risque lié à l’IA a été particulièrement signalé par le ministre béninois de la Transformation digitale et de l’Innovation, Mahuna Akplogan ?',
+    a: [
+      'Le clonage de voix par les fraudeurs',
+      'La pénurie totale de puces électroniques en Afrique de l’Ouest',
+      'La surchauffe des serveurs de l’administration béninoise',
+      'La disparition des langages de programmation locaux',
+    ],
+    e: 'Le ministre a alerté sur les dangers du clonage vocal et les nouvelles cyberfraudes liées à l’IA.',
+  },
+  {
+    q: 'Laquelle des recommandations majeures issues des réflexions du collège d’experts à l’issue du Cyber Africa Forum 2026 a été formulée ?',
+    a: [
+      'Expérimenter des services d’IA de confiance adossés aux infrastructures publiques numériques',
+      'Interdire totalement l’usage des smartphones dans les administrations publiques',
+      'Remplacer tous les câbles sous-marins par des liaisons satellitaires exclusives',
+      'Confier la régulation d’Internet à une seule entreprise privée internationale',
+    ],
+    e: 'Cette recommandation vise un socle commun et une gouvernance intégrée de la confiance numérique.',
+  },
+  {
+    q: 'Quelle édition de l’AfriLabs Annual Gathering le Bénin a-t-il accueillie à Cotonou du 18 au 20 novembre 2026 ?',
+    a: [
+      'La 11e édition',
+      'La 5e édition',
+      'La 15e édition',
+      'La 3e édition',
+    ],
+    e: 'Le Bénin a accueilli la 11e édition de l’AfriLabs Annual Gathering (AAG 2026) du 18 au 20 novembre 2026.',
+  },
+  {
+    q: 'Quel était le thème directeur de la 11e édition de l’AfriLabs Annual Gathering tenue à Cotonou en novembre 2026 ?',
+    a: [
+      '« L’ère de l’innovation en Afrique : bâtir des institutions durables pour une influence globale et un impact continental »',
+      '« L’intelligence artificielle au service de la souveraineté alimentaire uniquement »',
+      '« Connecter chaque village africain par la 6G d’ici 2030 »',
+      '« Zéro taxe pour les startups technologiques en Afrique de l’Ouest »',
+    ],
+    e: 'C’est le thème officiel de l’AAG 2026 à Cotonou.',
+  },
+  {
+    q: 'Quels secteurs d’application technologique étaient particulièrement mis en avant au Village de l’Innovation du 18 au 20 novembre 2026 ?',
+    a: [
+      'La santé, l’agriculture, la robotique et les services administratifs',
+      'L’astrophysique, l’exploitation minière en eaux profondes et l’horlogerie de luxe',
+      'Le cinéma muet et la fabrication de moteurs à vapeur',
+      'L’industrie pétrolière offshore et la pêche industrielle',
+    ],
+    e: 'Le Village de l’Innovation a présenté des applications concrètes dans ces quatre domaines.',
+  },
+  {
+    q: 'Quel événement de novembre 2026 au Bénin est spécifiquement consacré aux jeunes talents de la cybersécurité ?',
+    a: [
+      'Le HackerLab',
+      'Le Salon de l’Aéronautique de Cotonou',
+      'Le Forum de l’Agriculture Numérique',
+      'Le Sommet des Banquiers Centraux',
+    ],
+    e: 'Le HackerLab fait partie du programme qui met en valeur les jeunes talents de la cybersécurité.',
+  },
+  {
+    q: 'Quel volet organisé en parallèle au Cyber Africa Forum 2026 met en valeur la contribution des femmes au secteur numérique ?',
+    a: [
+      'Cyber Africa Women',
+      'Miss Numérique Bénin',
+      'Le réseau W-Tech Africa',
+      'Le Club des Ingénieures du Golfe de Guinée',
+    ],
+    e: 'Cyber Africa Women met en lumière la place et l’apport des femmes dans la tech africaine.',
+  },
+  {
+    q: 'Quel ministère béninois a principalement porté et parrainé institutionnellement ces grands rendez-vous technologiques d’octobre et novembre 2026 ?',
+    a: [
+      'Le Ministère de la Transformation digitale et de l’Innovation',
+      'Le Ministère de l’Enseignement supérieur et de la Recherche scientifique',
+      'Le Ministère de l’Économie et des Finances',
+      'Le Ministère du Cadre de Vie et des Transports',
+    ],
+    e: 'C’est sous l’égide de ce ministère que se sont structurés l’ADEX, la BDIW, le CAF et AfriLabs 2026.',
+  },
+  {
+    q: 'Dans quel ordre chronologique se sont déroulés ces deux grands temps forts de l’automne 2026 au Bénin ?',
+    a: [
+      'Africa Digital Expo du 19 au 21 octobre, puis le Cyber Africa Forum et l’AfriLabs Annual Gathering à la mi-novembre',
+      'AfriLabs en octobre, puis l’Africa Digital Expo en décembre',
+      'Le Cyber Africa Forum en septembre, puis l’Africa Digital Expo en novembre',
+      'Tous les événements simultanément du 1er au 3 octobre',
+    ],
+    e: 'ADEX a ouvert l’automne numérique en octobre, suivi de la grande semaine de novembre avec le CAF et AfriLabs.',
+  },
+  {
+    q: 'Approximativement combien de participants ont été réunis à Cotonou lors de la 6e édition du Cyber Africa Forum en novembre 2026 ?',
+    a: [
+      'Plus de 1 700 participants',
+      'Environ 150 participants',
+      'Exactement 500 participants',
+      'Plus de 10 000 participants',
+    ],
+    e: 'Le Cyber Africa Forum 2026 a rassemblé plus de 1 700 participants à Cotonou.',
+  },
 ]

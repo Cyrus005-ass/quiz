@@ -157,7 +157,7 @@ function JoinScreen({ onJoin, down }: { onJoin: (p: string) => Promise<string>; 
     <form className="center" onSubmit={async (e) => { e.preventDefault(); setBusy(true); setErr(await onJoin(pseudo)); setBusy(false) }}>
       <Brand center />
       <h1>Prêt à <span className="orange">jouer</span> ?</h1>
-      <p className="muted">50 questions, 4 réponses, une seule est vraie. Gagne un maximum de points !</p>
+      <p className="muted">15 questions sur les événements numériques au Bénin, 4 réponses et une seule est vraie. Gagne un maximum de points !</p>
       <input className="text" value={pseudo} onChange={(e) => setPseudo(e.target.value)} maxLength={16} placeholder="Ton pseudo" autoComplete="nickname" aria-label="Pseudo" autoFocus />
       {(err || down) && <div className="err" role="alert">{err || down}</div>}
       <button className="btn" type="submit" disabled={busy || pseudo.trim().length < 2}>{busy ? 'Connexion…' : 'Rejoindre le quiz'}</button>

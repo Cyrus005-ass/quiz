@@ -1,8 +1,8 @@
 # ABIFA Quiz Live (Next.js · Vercel)
 
-Quiz en direct sur le thème **« L'innovation, l'intelligence artificielle et l'entrepreneuriat au service de la jeunesse »** (Afrique en priorité, ouverture internationale).
+Quiz en direct sur les **événements numériques majeurs organisés au Bénin en octobre et novembre 2026**.
 
-- Les participants **scannent un QR code**, choisissent un **pseudo**, répondent à **50 questions** (4 propositions, une seule vraie).
+- Les participants **scannent un QR code**, choisissent un **pseudo**, répondent à **15 questions** (4 propositions, une seule vraie) sur l’Africa Digital Expo, la Benin Digital & Innovation Week, le Cyber Africa Forum et l’AfriLabs Annual Gathering.
 - Chaque question vaut **100, 200, 300, 400 ou 500 points (tirés au hasard)**. Bonne réponse = valeur de la question **+ bonus de rapidité jusqu'à +50 %**. Mauvaise ou pas de réponse = 0. Le gagnant a **le plus de points à la fin**.
 - **Réactions en direct** : stickers (👏🔥😂😮❤️🎉💡🚀🤖🌍💪🙌) qui montent et remplissent l'écran de l'animateur et des joueurs, avec le pseudo de l'auteur.
 - Ordre des questions et des propositions **mélangé à chaque partie**. Modifier les questions : `lib/questions.ts` (la bonne réponse est toujours la première de la liste `a`).
