@@ -170,7 +170,8 @@ function supabaseDb(): Db {
     async hget<T>(k: string, f: string) {
       if (tableFor(k) === 'players') {
         const { data } = await sb.from('players').select('nickname, score, player_number, delta').eq('token', f).single()
-        return (data as T) ?? null
+        if (!data) return null
+        return { n: data.player_number, pseudo: data.nickname, score: data.score, delta: data.delta } as T
       }
       throw new Error(`hget non supporté pour ${k}`)
     },
@@ -178,7 +179,7 @@ function supabaseDb(): Db {
     async hgetall<T>(k: string) {
       if (tableFor(k) === 'players') {
         const { data } = await sb.from('players').select('token, nickname, score, player_number, delta')
-        return Object.fromEntries((data ?? []).map(p => [p.token, p])) as Record<string, T>
+        return Object.fromEntries((data ?? []).map(p => [p.token, { n: p.player_number, pseudo: p.nickname, score: p.score, delta: p.delta }])) as Record<string, T>
       }
       if (tableFor(k) === 'answers') {
         const questionIndex = parseInt(k.replace('qz:ans:', ''))
