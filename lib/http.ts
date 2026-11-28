@@ -20,7 +20,7 @@ export async function guard(fn: () => Promise<Response>): Promise<Response> {
   try {
     return await fn()
   } catch (err) {
-    if (err instanceof DbConfigError) return json({ error: 'Le quiz n’est pas encore configuré (base Upstash manquante).', config: true }, 503)
+    if (err instanceof DbConfigError) return json({ error: 'Le quiz n’est pas encore configuré (base Supabase manquante).', config: true }, 503)
     if (err instanceof Error && ['type', 'size', 'json'].includes(err.message)) return json({ error: 'Requête invalide.' }, 400)
     console.error('[QUIZ]', err)
     return json({ error: 'Service momentanément indisponible. Réessayez.' }, 503)
