@@ -203,8 +203,9 @@ function supabaseDb(): Db {
     // Set (pseudos)
     async sadd(k: string, m: string) {
       if (tableFor(k) === 'players') {
-        const { error } = await sb.from('players').insert({ nickname: m }).select('id').single()
-        return !error
+        const { data, error } = await sb.from('players').select('id').ilike('nickname', m).limit(1)
+        if (error) throw error
+        return data.length === 0 // true si pseudo libre
       }
       throw new Error(`sadd non supporté pour ${k}`)
     },
