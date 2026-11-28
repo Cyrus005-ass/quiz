@@ -51,9 +51,36 @@ function supabaseDb(): Db {
     // KV simple (game, game_pub, game_order, seq, locks)
     async get<T>(k: string) {
       const table = tableFor(k)
-      if (table === 'game' || table === 'game_pub' || table === 'game_order') {
-        const { data } = await sb.from(table).select('*').eq('id', 1).single()
-        return (data as T) ?? null
+      if (table === 'game') {
+        const { data } = await sb.from('game').select('*').eq('id', 1).single()
+        if (!data) return null
+        // Convert snake_case to camelCase for Cur type
+        return {
+          gid: data.gid,
+          phase: data.phase,
+          idx: data.idx,
+          startsAt: Number(data.starts_at),
+          endsAt: Number(data.ends_at)
+        } as T
+      }
+      if (table === 'game_pub') {
+        const { data } = await sb.from('game_pub').select('*').eq('id', 1).single()
+        if (!data) return null
+        return {
+          gid: data.gid,
+          phase: data.phase,
+          idx: data.idx,
+          total: data.total,
+          q: data.q,
+          reveal: data.reveal,
+          top: data.top,
+          board: data.board,
+          v: Number(data.v)
+        } as T
+      }
+      if (table === 'game_order') {
+        const { data } = await sb.from('game_order').select('*').eq('id', 1).single()
+        return (data?.questions as T) ?? null
       }
       if (table === 'seq') {
         const { data } = await sb.from('sequences').select('value').eq('name', k).single()
@@ -69,8 +96,38 @@ function supabaseDb(): Db {
 
     async set(k: string, v: unknown, o?: { nx?: boolean; px?: number }) {
       const table = tableFor(k)
-      if (table === 'game' || table === 'game_pub' || table === 'game_order') {
-        const { error } = await sb.from(table).upsert({ id: 1, ...(v as object) }, { onConflict: 'id' })
+      if (table === 'game') {
+        const obj = v as { gid?: string; phase: string; idx: number; startsAt: number; endsAt: number }
+        const { error } = await sb.from('game').upsert({
+          id: 1,
+          gid: obj.gid,
+          phase: obj.phase,
+          idx: obj.idx,
+          starts_at: obj.startsAt,
+          ends_at: obj.endsAt
+        }, { onConflict: 'id' })
+        if (error) throw error
+        return !o?.nx
+      }
+      if (table === 'game_pub') {
+        const obj = v as { gid?: string; phase: string; idx: number; total: number; q?: unknown; reveal?: unknown; top: unknown; board?: unknown; v: number }
+        const { error } = await sb.from('game_pub').upsert({
+          id: 1,
+          gid: obj.gid,
+          phase: obj.phase,
+          idx: obj.idx,
+          total: obj.total,
+          q: obj.q,
+          reveal: obj.reveal,
+          top: obj.top,
+          board: obj.board,
+          v: obj.v
+        }, { onConflict: 'id' })
+        if (error) throw error
+        return !o?.nx
+      }
+      if (table === 'game_order') {
+        const { error } = await sb.from('game_order').upsert({ id: 1, questions: v }, { onConflict: 'id' })
         if (error) throw error
         return !o?.nx
       }
