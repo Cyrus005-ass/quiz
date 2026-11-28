@@ -12,18 +12,18 @@ create table if not exists public.game (
 );
 insert into public.game (id) values (1) on conflict do nothing;
 
--- 2. Table game_pub (état public pour les joueurs)
+-- 2. Table game_pub (état public pour les joueurs) - colonnes exactes attendues par le code
 create table if not exists public.game_pub (
   id int primary key default 1 check (id = 1),
   gid text,
   phase text not null default 'lobby',
-  question_index int not null default -1,
-  total_questions int not null default 0,
-  question jsonb,
+  idx int not null default -1,
+  total int not null default 0,
+  q jsonb,
   reveal jsonb,
   top jsonb not null default '[]',
   board jsonb,
-  version bigint not null default 0,
+  v bigint not null default 0,
   updated_at timestamptz not null default now()
 );
 insert into public.game_pub (id) values (1) on conflict do nothing;
