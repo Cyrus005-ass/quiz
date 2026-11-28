@@ -8,8 +8,11 @@
     "build": "next build",
     "start": "next start"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "@upstash/redis": "^1.35.0",
     "next": "16.4.6",
     "qrcode-generator": "1.4.4",

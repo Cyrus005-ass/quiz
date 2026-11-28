@@ -1,6 +1,6 @@
-// Accès aux données : Upstash Redis (production, Vercel) ou mémoire du processus (tests locaux uniquement).
+// Accès aux données : Supabase (production, Vercel) ou mémoire du processus (tests locaux uniquement).
 // Vercel n'a ni mémoire partagée ni processus permanent : l'état du quiz DOIT vivre dans une base externe.
-import { Redis } from '@upstash/redis'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 export interface Db {
   get<T>(k: string): Promise<T | null>
@@ -21,30 +21,236 @@ export interface Db {
 
 export class DbConfigError extends Error {}
 
-function upstash(url: string, token: string): Db {
-  const r = new Redis({ url, token })
+function supabaseClient(): SupabaseClient {
+  const url = process.env.SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (!url || !key) throw new DbConfigError('SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY requis')
+  return createClient(url, key, { auth: { persistSession: false } })
+}
+
+function supabaseDb(): Db {
+  const sb = supabaseClient()
+
+  // Map de correspondance clés Redis → tables/colonnes Supabase
+  const tableFor = (key: string) => {
+    if (key === 'qz:cur') return 'game'
+    if (key === 'qz:pub') return 'game_pub'
+    if (key === 'qz:order') return 'game_order'
+    if (key === 'qz:players') return 'players'
+    if (key === 'qz:pseudos') return 'players'
+    if (key === 'qz:pn') return 'seq'
+    if (key === 'qz:lock') return 'locks'
+    if (key.startsWith('qz:ans:')) return 'answers'
+    if (key === 'qz:react') return 'reactions'
+    if (key === 'qz:rseq') return 'seq'
+    if (key.startsWith('qz:rl:')) return 'rate_limits'
+    throw new Error(`Clé inconnue: ${key}`)
+  }
+
   return {
-    get: async (k) => (await r.get(k)) as never,
-    set: async (k, v, o) => {
-      const res = await r.set(k, v as never, { ...(o?.nx ? { nx: true as const } : {}), ...(o?.px ? { px: o.px } : {}) } as never)
-      return res === 'OK'
+    // KV simple (game, game_pub, game_order, seq, locks)
+    async get<T>(k: string) {
+      const table = tableFor(k)
+      if (table === 'game' || table === 'game_pub' || table === 'game_order') {
+        const { data } = await sb.from(table).select('*').eq('id', 1).single()
+        return (data as T) ?? null
+      }
+      if (table === 'seq') {
+        const { data } = await sb.from('sequences').select('value').eq('name', k).single()
+        return (data?.value as T) ?? null
+      }
+      if (table === 'locks') {
+        const { data } = await sb.from('locks').select('expires_at').eq('name', k).single()
+        if (!data) return null
+        return (Date.now() < new Date(data.expires_at).getTime()) as T
+      }
+      throw new Error(`get non supporté pour ${k}`)
     },
-    del: async (...k) => { if (k.length) await r.del(...k) },
-    hget: async (k, f) => (await r.hget(k, f)) as never,
-    hgetall: async (k) => ((await r.hgetall(k)) ?? {}) as never,
-    hset: async (k, o) => { if (Object.keys(o).length) await r.hset(k, o as never) },
-    hsetnx: async (k, f, v) => (await r.hsetnx(k, f, v as never)) === 1,
-    hdel: async (k, f) => { await r.hdel(k, f) },
-    hlen: async (k) => await r.hlen(k),
-    sadd: async (k, m) => (await r.sadd(k, m)) === 1,
-    srem: async (k, m) => { await r.srem(k, m) },
-    incr: async (k, ttl) => {
-      const p = r.pipeline().incr(k)
-      if (ttl) p.expire(k, ttl, 'NX')
-      return (await p.exec<[number]>())[0]
+
+    async set(k: string, v: unknown, o?: { nx?: boolean; px?: number }) {
+      const table = tableFor(k)
+      if (table === 'game' || table === 'game_pub' || table === 'game_order') {
+        const { error } = await sb.from(table).upsert({ id: 1, ...(v as object) }, { onConflict: 'id' })
+        if (error) throw error
+        return !o?.nx
+      }
+      if (table === 'seq') {
+        const { error } = await sb.from('sequences').upsert({ name: k, value: v }, { onConflict: 'name' })
+        if (error) throw error
+        return !o?.nx
+      }
+      if (table === 'locks') {
+        const expiresAt = o?.px ? new Date(Date.now() + o.px).toISOString() : new Date(Date.now() + 86400000).toISOString()
+        const { error } = await sb.from('locks').upsert({ name: k, expires_at: expiresAt }, { onConflict: 'name' })
+        if (error) throw error
+        return !o?.nx
+      }
+      throw new Error(`set non supporté pour ${k}`)
     },
-    lpushTrim: async (k, v, max) => { await r.pipeline().lpush(k, v as never).ltrim(k, 0, max - 1).exec() },
-    lrange: async (k, n) => (await r.lrange(k, 0, n - 1)) as never,
+
+    async del(...ks: string[]) {
+      for (const k of ks) {
+        const table = tableFor(k)
+        if (table === 'game' || table === 'game_pub' || table === 'game_order') {
+          await sb.from(table).delete().eq('id', 1)
+        } else if (table === 'seq') {
+          await sb.from('sequences').delete().eq('name', k)
+        } else if (table === 'locks') {
+          await sb.from('locks').delete().eq('name', k)
+        } else if (table === 'players') {
+          await sb.from('players').delete().neq('id', '00000000-0000-0000-0000-000000000000')
+        } else if (table === 'answers') {
+          await sb.from('answers').delete().neq('question_index', -1)
+        } else if (table === 'reactions') {
+          await sb.from('reactions').delete().neq('id', '00000000-0000-0000-0000-000000000000')
+        } else if (table === 'rate_limits') {
+          await sb.from('rate_limits').delete().neq('key', '')
+        }
+      }
+    },
+
+    // Hash (players, pseudos)
+    async hget<T>(k: string, f: string) {
+      if (tableFor(k) === 'players') {
+        const { data } = await sb.from('players').select('nickname, score, player_number, delta').eq('token', f).single()
+        return (data as T) ?? null
+      }
+      throw new Error(`hget non supporté pour ${k}`)
+    },
+
+    async hgetall<T>(k: string) {
+      if (tableFor(k) === 'players') {
+        const { data } = await sb.from('players').select('token, nickname, score, player_number, delta')
+        return Object.fromEntries((data ?? []).map(p => [p.token, p])) as Record<string, T>
+      }
+      if (tableFor(k) === 'answers') {
+        const questionIndex = parseInt(k.replace('qz:ans:', ''))
+        const { data } = await sb
+          .from('answers')
+          .select('player_id, choice, answered_at_ms')
+          .eq('question_index', questionIndex)
+        if (!data) return {} as Record<string, T>
+        // Map player_id -> player_number pour correspondre à l'interface Redis
+        const playerIds = data.map(a => a.player_id)
+        const { data: players } = await sb.from('players').select('id, player_number').in('id', playerIds)
+        const idToNumber = Object.fromEntries((players ?? []).map(p => [p.id, p.player_number]))
+        const result: Record<string, T> = {}
+        for (const a of data) {
+          const n = idToNumber[a.player_id]
+          if (n !== undefined) result[String(n)] = { c: a.choice, t: a.answered_at_ms } as T
+        }
+        return result
+      }
+      throw new Error(`hgetall non supporté pour ${k}`)
+    },
+
+    async hset(k: string, o: Record<string, unknown>) {
+      if (tableFor(k) === 'players') {
+        for (const [token, val] of Object.entries(o)) {
+          const p = val as { n: number; pseudo: string; score: number; delta: number }
+          const { error } = await sb.from('players').upsert({
+            token,
+            player_number: p.n,
+            nickname: p.pseudo,
+            score: p.score,
+            delta: p.delta
+          }, { onConflict: 'token' })
+          if (error) throw error
+        }
+        return
+      }
+      throw new Error(`hset non supporté pour ${k}`)
+    },
+
+    async hsetnx(k: string, f: string, v: unknown) {
+      if (tableFor(k) === 'players') {
+        const { error } = await sb.from('players').insert({ token: f, ...(v as object) })
+        return !error
+      }
+      if (tableFor(k) === 'answers') {
+        const questionIndex = parseInt(k.replace('qz:ans:', ''))
+        const { data: player } = await sb.from('players').select('id').eq('player_number', parseInt(f)).single()
+        if (!player) return false
+        const answer = v as { c: number; t: number }
+        const { error } = await sb.from('answers').insert({
+          question_index: questionIndex,
+          player_id: player.id,
+          choice: answer.c,
+          answered_at_ms: answer.t,
+          answered_at: new Date(answer.t).toISOString()
+        })
+        return !error
+      }
+      throw new Error(`hsetnx non supporté pour ${k}`)
+    },
+
+    async hdel(k: string, f: string) {
+      if (tableFor(k) === 'players') {
+        await sb.from('players').delete().eq('token', f)
+        return
+      }
+      throw new Error(`hdel non supporté pour ${k}`)
+    },
+
+    async hlen(k: string) {
+      if (tableFor(k) === 'players') {
+        const { count } = await sb.from('players').select('*', { count: 'exact', head: true })
+        return count ?? 0
+      }
+      throw new Error(`hlen non supporté pour ${k}`)
+    },
+
+    // Set (pseudos)
+    async sadd(k: string, m: string) {
+      if (tableFor(k) === 'players') {
+        const { error } = await sb.from('players').insert({ nickname: m }).select('id').single()
+        return !error
+      }
+      throw new Error(`sadd non supporté pour ${k}`)
+    },
+
+    async srem(k: string, m: string) {
+      if (tableFor(k) === 'players') {
+        await sb.from('players').delete().ilike('nickname', m)
+        return
+      }
+      throw new Error(`srem non supporté pour ${k}`)
+    },
+
+    // Incr (sequences, rate_limits)
+    async incr(k: string, ttlSec?: number) {
+      const table = tableFor(k)
+      if (table === 'seq') {
+        const { data } = await sb.rpc('increment_sequence', { seq_name: k })
+        return (data as number) ?? 1
+      }
+      if (table === 'rate_limits') {
+        const windowStart = new Date(Date.now() - (ttlSec ?? 60) * 1000).toISOString()
+        const { data } = await sb.rpc('increment_rate_limit', { rl_key: k, window_start: windowStart })
+        return (data as number) ?? 1
+      }
+      throw new Error(`incr non supporté pour ${k}`)
+    },
+
+    // Lists (reactions)
+    async lpushTrim(k: string, v: unknown, max: number) {
+      if (tableFor(k) === 'reactions') {
+        const r = v as { s: number; e: string; n: string; p: number }
+        await sb.from('reactions').insert({ seq: r.s, emoji: r.e, nickname: r.n, player_number: r.p })
+        // Trim: garder seulement les derniers max
+        await sb.rpc('trim_reactions', { max_count: max })
+        return
+      }
+      throw new Error(`lpushTrim non supporté pour ${k}`)
+    },
+
+    async lrange<T>(k: string, n: number) {
+      if (tableFor(k) === 'reactions') {
+        const { data } = await sb.from('reactions').select('seq, emoji, nickname, player_number').order('seq', { ascending: false }).limit(n)
+        return (data ?? []).reverse() as T[]
+      }
+      throw new Error(`lrange non supporté pour ${k}`)
+    }
   }
 }
 
@@ -82,12 +288,11 @@ function memory(): Db {
 let db: Db | undefined
 export function getDb(): Db {
   if (db) return db
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
-  if (url && token) return (db = upstash(url, token))
+  const hasSupabase = process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
+  if (hasSupabase) return (db = supabaseDb())
   if (!process.env.VERCEL && (process.env.NODE_ENV !== 'production' || process.env.QUIZ_ALLOW_MEMORY === '1')) {
-    console.warn('[QUIZ] Mode MÉMOIRE (tests locaux uniquement) : aucune base Upstash configurée.')
+    console.warn('[QUIZ] Mode MÉMOIRE (tests locaux uniquement) : aucune base Supabase configurée.')
     return (db = memory())
   }
-  throw new DbConfigError('Base de données non configurée (Upstash Redis).')
+  throw new DbConfigError('Base de données non configurée (Supabase).')
 }
