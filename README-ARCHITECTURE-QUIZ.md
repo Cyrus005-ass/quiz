@@ -1,14 +1,14 @@
 # Architecture du projet — ABIFA Quiz Live
 
-Application **Next.js 16 (App Router) + React 19 + TypeScript**, déployée sur **Vercel**, avec l'état de la partie stocké dans **Upstash Redis**.
+Application **Next.js 16 (App Router) + React 19 + TypeScript**, déployée sur **Vercel**, avec l'état de la partie stocké dans **Supabase (PostgreSQL)**.
 
 ## Vue d'ensemble
 
 ```
-Téléphone joueur (/play)  ──┐                         ┌── Upstash Redis (état de la partie)
+Téléphone joueur (/play)  ──┐                         ┌── Supabase (état de la partie)
 Écran animateur (/host)   ──┼──►  Routes API Next.js ─┤
-                            │     (app/api/*)         └── (en local : mémoire du processus)
-                            └── interrogation toutes les ~1 s (état + stickers)
+                             │     (app/api/*)         └── (en local : mémoire du processus)
+                             └── interrogation toutes les ~1 s (état + stickers)
 ```
 
 - Le **navigateur** affiche l'interface (`components/`) et interroge le serveur environ chaque seconde.
@@ -49,7 +49,7 @@ abifa-quiz-next/
 ├── lib/                      Logique serveur (jamais envoyée au navigateur)
 │   ├── game.ts               CŒUR DU JEU : inscription, réponses, calcul des points, passage de question, réinitialisation, stickers
 │   ├── questions.ts          Les 15 questions (la bonne réponse est toujours la 1re de la liste ; le mélange est automatique)
-│   ├── db.ts                 Accès aux données : Upstash Redis en ligne, mémoire locale pour les tests
+│   ├── db.ts                 Accès aux données : Supabase (PostgreSQL) en ligne, mémoire locale pour les tests
 │   ├── auth.ts               Sécurité de l'animateur : vérifie HOST_KEY, crée et contrôle le cookie signé (12 h)
 │   └── http.ts               Aides pour les routes : réponses JSON, lecture sécurisée du corps de requête, gestion d'erreurs
 │
@@ -59,7 +59,7 @@ abifa-quiz-next/
 ├── package.json              Dépendances et commandes (dev, build, start)
 ├── package-lock.json         Versions exactes installées (à conserver, utilisée par Vercel)
 ├── tsconfig.json             Réglages TypeScript
-├── .env.example              Modèle des variables d'environnement (HOST_KEY, Upstash, durées…)
+├── .env.example              Modèle des variables d'environnement (HOST_KEY, Supabase, durées…)
 ├── .gitignore                Fichiers à ne jamais envoyer sur GitHub (node_modules, .env, .next…)
 ├── LISEZMOI.md               Mode d'emploi : tests en local et mise en ligne sur Vercel
 └── README-ARCHITECTURE.md    Ce fichier
@@ -83,8 +83,8 @@ abifa-quiz-next/
 Les transitions sont **protégées par un verrou** et **idempotentes** (les relancer deux fois ne casse rien).
 
 ### `lib/db.ts` — les données
-- Une interface commune `Db` avec deux implémentations : **Upstash** (production) et **mémoire** (tests locaux uniquement, refusée sur Vercel).
-- Données stockées sous le préfixe `qz:` : partie en cours (`cur`), ordre des questions (`order`), état public (`pub`), joueurs (`players`), pseudos pris (`pseudos`), réponses par question (`ans:0` à `ans:49`), stickers (`react`).
+- Une interface commune `Db` avec deux implémentations : **Supabase** (production) et **mémoire** (tests locaux uniquement, refusée sur Vercel).
+- Données stockées dans les tables : `game`, `game_pub`, `game_order`, `players`, `answers`, `reactions`, `sequences`, `locks`, `rate_limits`.
 
 ### Ce que voient les joueurs (sécurité)
 - `/api/state` ne contient **jamais** la bonne réponse pendant une question : elle n'apparaît qu'à l'étape « résultats ».
